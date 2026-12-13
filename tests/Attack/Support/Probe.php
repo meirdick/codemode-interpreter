@@ -39,6 +39,7 @@ final class Probe
         // A core limit of 1 byte: a probe that crashes PHP leaves no core (packages/codemode/README.md).
         $command = NoCoreDump::command([
             PHP_BINARY, '-n',
+            ...self::extensionFlags(),
             '-d', "memory_limit={$memoryMb}M",
             '-d', 'pcre.jit='.($jit ? '1' : '0'),
             '-d', 'display_errors=stderr',
@@ -133,5 +134,34 @@ final class Probe
             'messageBytes' => $run['messageBytes'] ?? null,
             'stderr' => substr($probe['stderr'], 0, 300),
         ], JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
+     * `-n` gives the probe a known ini state, but it also drops each extension
+     * that the ini file loads as a shared module (mbstring on a GitHub runner).
+     * This gives a `-d extension=` flag for each extension of the interpreter
+     * that this process has and a PHP with no ini file does not.
+     *
+     * @return list<string>
+     */
+    private static function extensionFlags(): array
+    {
+        static $flags = null;
+
+        if ($flags !== null) {
+            return $flags;
+        }
+
+        $bare = json_decode((string) shell_exec(escapeshellarg(PHP_BINARY).' -n -r '.escapeshellarg('echo json_encode(get_loaded_extensions());').' 2>/dev/null'), true);
+        $bare = is_array($bare) ? array_map('strtolower', $bare) : [];
+        $flags = [];
+
+        foreach (['mbstring', 'ctype', 'intl'] as $name) {
+            if (extension_loaded($name) && ! in_array($name, $bare, true)) {
+                array_push($flags, '-d', "extension={$name}");
+            }
+        }
+
+        return $flags;
     }
 }
