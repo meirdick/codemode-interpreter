@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         failOnNotice="true"
+         failOnDeprecation="true">
+    <php>
+        <!-- Some tests give a run 512 MB (maxMemoryBytes). At the 128M default of the php images the cap of rule 8.6 is lower, and these tests fail. -->
+        <ini name="memory_limit" value="1G"/>
+    </php>
+    <testsuites>
+        <testsuite name="Conformance">
+            <directory>tests/Conformance</directory>
+        </testsuite>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Semantics">
+            <directory>tests/Semantics</directory>
+        </testsuite>
+        <testsuite name="Verify">
+            <directory>tests/Verify</directory>
+        </testsuite>
+        <testsuite name="Attack">
+            <directory>tests/Attack</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>

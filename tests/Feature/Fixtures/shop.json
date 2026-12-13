@@ -1,0 +1,779 @@
+{
+    "today": "2024-06-30",
+    "customers": [
+        {
+            "id": 1,
+            "name": "Ada Lane",
+            "email": "ADA@Example.com ",
+            "country": "NL",
+            "phone": "+31 (6) 100-1000",
+            "createdAt": "2023-01-03T09:00:00Z"
+        },
+        {
+            "id": 2,
+            "name": "Bo Chen",
+            "email": "bo.chen@example.org",
+            "country": "US",
+            "phone": "+31 (6) 107-1037",
+            "createdAt": "2023-02-05T09:05:00Z"
+        },
+        {
+            "id": 3,
+            "name": "Cleo Diaz",
+            "email": "cleo@@example.com",
+            "country": "DE",
+            "phone": "+31 (6) 114-1074",
+            "createdAt": "2023-03-07T09:10:00Z"
+        },
+        {
+            "id": 4,
+            "name": "Dev Patel",
+            "email": "dev.patel@example.com",
+            "country": "US",
+            "phone": "+31 (6) 121-1111",
+            "createdAt": "2023-04-09T09:15:00Z"
+        },
+        {
+            "id": 5,
+            "name": "Eve Moreau",
+            "email": " eve@example.fr",
+            "country": "FR",
+            "phone": "+31 (6) 128-1148",
+            "createdAt": "2023-05-11T09:20:00Z"
+        },
+        {
+            "id": 6,
+            "name": "Finn Ortiz",
+            "email": "finn@example.com",
+            "country": "NL",
+            "phone": "+31 (6) 135-1185",
+            "createdAt": "2023-06-13T09:25:00Z"
+        },
+        {
+            "id": 7,
+            "name": "Gia Rossi",
+            "email": "gia.rossi@example.it",
+            "country": "IT",
+            "phone": "+31 (6) 142-1222",
+            "createdAt": "2023-07-15T09:30:00Z"
+        },
+        {
+            "id": 8,
+            "name": "Hal Berg",
+            "email": "ada@example.com",
+            "country": "DE",
+            "phone": "+31 (6) 149-1259",
+            "createdAt": "2023-08-17T09:35:00Z"
+        }
+    ],
+    "products": [
+        {
+            "sku": "SKU-001",
+            "title": "Gel pen",
+            "category": "paper",
+            "price": 9.85
+        },
+        {
+            "sku": "SKU-002",
+            "title": "Notebook A5",
+            "category": "ink",
+            "price": 17.2
+        },
+        {
+            "sku": "SKU-003",
+            "title": "Ink cartridge",
+            "category": "desk",
+            "price": 24.55
+        },
+        {
+            "sku": "SKU-004",
+            "title": "Desk lamp",
+            "category": "pens",
+            "price": 31.9
+        },
+        {
+            "sku": "SKU-005",
+            "title": "Fountain pen",
+            "category": "paper",
+            "price": 39.25
+        },
+        {
+            "sku": "SKU-006",
+            "title": "Copy paper",
+            "category": "ink",
+            "price": 6.6
+        },
+        {
+            "sku": "SKU-007",
+            "title": "Ink bottle",
+            "category": "desk",
+            "price": 13.95
+        },
+        {
+            "sku": "SKU-008",
+            "title": "Stapler",
+            "category": "pens",
+            "price": 21.3
+        },
+        {
+            "sku": "SKU-009",
+            "title": "Marker set",
+            "category": "paper",
+            "price": 28.65
+        },
+        {
+            "sku": "SKU-010",
+            "title": "Sticky notes",
+            "category": "ink",
+            "price": 36
+        }
+    ],
+    "orders": [
+        {
+            "id": 1001,
+            "customerId": 2,
+            "status": "paid",
+            "placedAt": "2024-03-04T00:58:37Z",
+            "total": 149.75,
+            "lines": [
+                {
+                    "sku": "SKU-004",
+                    "qty": 2,
+                    "price": 31.9
+                },
+                {
+                    "sku": "SKU-009",
+                    "qty": 3,
+                    "price": 28.65
+                }
+            ]
+        },
+        {
+            "id": 1002,
+            "customerId": 3,
+            "status": "shipped",
+            "placedAt": "2024-03-07T01:57:14Z",
+            "total": 124.6,
+            "lines": [
+                {
+                    "sku": "SKU-007",
+                    "qty": 3,
+                    "price": 13.95
+                },
+                {
+                    "sku": "SKU-002",
+                    "qty": 4,
+                    "price": 17.2
+                },
+                {
+                    "sku": "SKU-007",
+                    "qty": 1,
+                    "price": 13.95
+                }
+            ]
+        },
+        {
+            "id": 1003,
+            "customerId": 4,
+            "status": "refunded",
+            "placedAt": "2024-03-10T02:55:51Z",
+            "total": 144,
+            "lines": [
+                {
+                    "sku": "SKU-010",
+                    "qty": 4,
+                    "price": 36
+                }
+            ]
+        },
+        {
+            "id": 1004,
+            "customerId": 5,
+            "status": "paid",
+            "placedAt": "2024-03-13T03:54:28Z",
+            "total": 67.15,
+            "lines": [
+                {
+                    "sku": "SKU-003",
+                    "qty": 1,
+                    "price": 24.55
+                },
+                {
+                    "sku": "SKU-008",
+                    "qty": 2,
+                    "price": 21.3
+                }
+            ]
+        },
+        {
+            "id": 1005,
+            "customerId": 6,
+            "status": "pending",
+            "placedAt": "2024-03-16T04:53:05Z",
+            "total": 69.15,
+            "lines": [
+                {
+                    "sku": "SKU-006",
+                    "qty": 2,
+                    "price": 6.6
+                },
+                {
+                    "sku": "SKU-001",
+                    "qty": 3,
+                    "price": 9.85
+                },
+                {
+                    "sku": "SKU-006",
+                    "qty": 4,
+                    "price": 6.6
+                }
+            ]
+        },
+        {
+            "id": 1006,
+            "customerId": 7,
+            "status": "paid",
+            "placedAt": "2024-03-19T05:51:42Z",
+            "total": 85.95,
+            "lines": [
+                {
+                    "sku": "SKU-009",
+                    "qty": 3,
+                    "price": 28.65
+                }
+            ]
+        },
+        {
+            "id": 1007,
+            "customerId": 8,
+            "status": "paid",
+            "placedAt": "2024-03-22T06:50:19Z",
+            "total": 82.75,
+            "lines": [
+                {
+                    "sku": "SKU-002",
+                    "qty": 4,
+                    "price": 17.2
+                },
+                {
+                    "sku": "SKU-007",
+                    "qty": 1,
+                    "price": 13.95
+                }
+            ]
+        },
+        {
+            "id": 1008,
+            "customerId": 2,
+            "status": "shipped",
+            "placedAt": "2024-03-25T07:48:56Z",
+            "total": 229,
+            "lines": [
+                {
+                    "sku": "SKU-005",
+                    "qty": 1,
+                    "price": 39.25
+                },
+                {
+                    "sku": "SKU-010",
+                    "qty": 2,
+                    "price": 36
+                },
+                {
+                    "sku": "SKU-005",
+                    "qty": 3,
+                    "price": 39.25
+                }
+            ]
+        },
+        {
+            "id": 1009,
+            "customerId": 4,
+            "status": "refunded",
+            "placedAt": "2024-03-28T08:47:33Z",
+            "total": 42.6,
+            "lines": [
+                {
+                    "sku": "SKU-008",
+                    "qty": 2,
+                    "price": 21.3
+                }
+            ]
+        },
+        {
+            "id": 1010,
+            "customerId": 9,
+            "status": "paid",
+            "placedAt": "2024-03-31T09:46:10Z",
+            "total": 55.95,
+            "lines": [
+                {
+                    "sku": "SKU-001",
+                    "qty": 3,
+                    "price": 9.85
+                },
+                {
+                    "sku": "SKU-006",
+                    "qty": 4,
+                    "price": 6.6
+                }
+            ]
+        },
+        {
+            "id": 1011,
+            "customerId": 1,
+            "status": "pending",
+            "placedAt": "2024-04-03T10:44:47Z",
+            "total": 220.05,
+            "lines": [
+                {
+                    "sku": "SKU-004",
+                    "qty": 4,
+                    "price": 31.9
+                },
+                {
+                    "sku": "SKU-009",
+                    "qty": 1,
+                    "price": 28.65
+                },
+                {
+                    "sku": "SKU-004",
+                    "qty": 2,
+                    "price": 31.9
+                }
+            ]
+        },
+        {
+            "id": 1012,
+            "customerId": 2,
+            "status": "paid",
+            "placedAt": "2024-04-06T11:43:24Z",
+            "total": 13.95,
+            "lines": [
+                {
+                    "sku": "SKU-007",
+                    "qty": 1,
+                    "price": 13.95
+                }
+            ]
+        },
+        {
+            "id": 1013,
+            "customerId": 3,
+            "status": "paid",
+            "placedAt": "2024-04-09T12:42:01Z",
+            "total": 189.75,
+            "lines": [
+                {
+                    "sku": "SKU-010",
+                    "qty": 2,
+                    "price": 36
+                },
+                {
+                    "sku": "SKU-005",
+                    "qty": 3,
+                    "price": 39.25
+                }
+            ]
+        },
+        {
+            "id": 1014,
+            "customerId": 4,
+            "status": "shipped",
+            "placedAt": "2024-04-12T13:40:38Z",
+            "total": 183.4,
+            "lines": [
+                {
+                    "sku": "SKU-003",
+                    "qty": 3,
+                    "price": 24.55
+                },
+                {
+                    "sku": "SKU-008",
+                    "qty": 4,
+                    "price": 21.3
+                },
+                {
+                    "sku": "SKU-003",
+                    "qty": 1,
+                    "price": 24.55
+                }
+            ]
+        },
+        {
+            "id": 1015,
+            "customerId": 5,
+            "status": "refunded",
+            "placedAt": "2024-04-15T14:39:15Z",
+            "total": 26.4,
+            "lines": [
+                {
+                    "sku": "SKU-006",
+                    "qty": 4,
+                    "price": 6.6
+                }
+            ]
+        },
+        {
+            "id": 1016,
+            "customerId": 6,
+            "status": "paid",
+            "placedAt": "2024-04-18T15:37:52Z",
+            "total": 92.45,
+            "lines": [
+                {
+                    "sku": "SKU-009",
+                    "qty": 1,
+                    "price": 28.65
+                },
+                {
+                    "sku": "SKU-004",
+                    "qty": 2,
+                    "price": 31.9
+                }
+            ]
+        },
+        {
+            "id": 1017,
+            "customerId": 7,
+            "status": "pending",
+            "placedAt": "2024-04-21T16:36:29Z",
+            "total": 145.05,
+            "lines": [
+                {
+                    "sku": "SKU-002",
+                    "qty": 2,
+                    "price": 17.2
+                },
+                {
+                    "sku": "SKU-007",
+                    "qty": 3,
+                    "price": 13.95
+                },
+                {
+                    "sku": "SKU-002",
+                    "qty": 4,
+                    "price": 17.2
+                }
+            ]
+        },
+        {
+            "id": 1018,
+            "customerId": 8,
+            "status": "paid",
+            "placedAt": "2024-04-24T17:35:06Z",
+            "total": 117.75,
+            "lines": [
+                {
+                    "sku": "SKU-005",
+                    "qty": 3,
+                    "price": 39.25
+                }
+            ]
+        },
+        {
+            "id": 1019,
+            "customerId": 2,
+            "status": "paid",
+            "placedAt": "2024-04-27T18:33:43Z",
+            "total": 109.75,
+            "lines": [
+                {
+                    "sku": "SKU-008",
+                    "qty": 4,
+                    "price": 21.3
+                },
+                {
+                    "sku": "SKU-003",
+                    "qty": 1,
+                    "price": 24.55
+                }
+            ]
+        },
+        {
+            "id": 1020,
+            "customerId": 4,
+            "status": "shipped",
+            "placedAt": "2024-04-30T19:32:20Z",
+            "total": 52.6,
+            "lines": [
+                {
+                    "sku": "SKU-001",
+                    "qty": 1,
+                    "price": 9.85
+                },
+                {
+                    "sku": "SKU-006",
+                    "qty": 2,
+                    "price": 6.6
+                },
+                {
+                    "sku": "SKU-001",
+                    "qty": 3,
+                    "price": 9.85
+                }
+            ]
+        },
+        {
+            "id": 1021,
+            "customerId": 9,
+            "status": "refunded",
+            "placedAt": "2024-05-03T20:30:57Z",
+            "total": 63.8,
+            "lines": [
+                {
+                    "sku": "SKU-004",
+                    "qty": 2,
+                    "price": 31.9
+                }
+            ]
+        },
+        {
+            "id": 1022,
+            "customerId": 1,
+            "status": "paid",
+            "placedAt": "2024-05-06T21:29:34Z",
+            "total": 110.65,
+            "lines": [
+                {
+                    "sku": "SKU-007",
+                    "qty": 3,
+                    "price": 13.95
+                },
+                {
+                    "sku": "SKU-002",
+                    "qty": 4,
+                    "price": 17.2
+                }
+            ]
+        },
+        {
+            "id": 1023,
+            "customerId": 2,
+            "status": "pending",
+            "placedAt": "2024-05-09T22:28:11Z",
+            "total": 255.25,
+            "lines": [
+                {
+                    "sku": "SKU-010",
+                    "qty": 4,
+                    "price": 36
+                },
+                {
+                    "sku": "SKU-005",
+                    "qty": 1,
+                    "price": 39.25
+                },
+                {
+                    "sku": "SKU-010",
+                    "qty": 2,
+                    "price": 36
+                }
+            ]
+        },
+        {
+            "id": 1024,
+            "customerId": 3,
+            "status": "paid",
+            "placedAt": "2024-05-12T23:26:48Z",
+            "total": 24.55,
+            "lines": [
+                {
+                    "sku": "SKU-003",
+                    "qty": 1,
+                    "price": 24.55
+                }
+            ]
+        },
+        {
+            "id": 1025,
+            "customerId": 4,
+            "status": "paid",
+            "placedAt": "2024-05-15T00:25:25Z",
+            "total": 42.75,
+            "lines": [
+                {
+                    "sku": "SKU-006",
+                    "qty": 2,
+                    "price": 6.6
+                },
+                {
+                    "sku": "SKU-001",
+                    "qty": 3,
+                    "price": 9.85
+                }
+            ]
+        },
+        {
+            "id": 1026,
+            "customerId": 5,
+            "status": "shipped",
+            "placedAt": "2024-05-18T01:24:02Z",
+            "total": 242.2,
+            "lines": [
+                {
+                    "sku": "SKU-009",
+                    "qty": 3,
+                    "price": 28.65
+                },
+                {
+                    "sku": "SKU-004",
+                    "qty": 4,
+                    "price": 31.9
+                },
+                {
+                    "sku": "SKU-009",
+                    "qty": 1,
+                    "price": 28.65
+                }
+            ]
+        },
+        {
+            "id": 1027,
+            "customerId": 6,
+            "status": "refunded",
+            "placedAt": "2024-05-21T02:22:39Z",
+            "total": 68.8,
+            "lines": [
+                {
+                    "sku": "SKU-002",
+                    "qty": 4,
+                    "price": 17.2
+                }
+            ]
+        },
+        {
+            "id": 1028,
+            "customerId": 7,
+            "status": "paid",
+            "placedAt": "2024-05-24T03:21:16Z",
+            "total": 111.25,
+            "lines": [
+                {
+                    "sku": "SKU-005",
+                    "qty": 1,
+                    "price": 39.25
+                },
+                {
+                    "sku": "SKU-010",
+                    "qty": 2,
+                    "price": 36
+                }
+            ]
+        },
+        {
+            "id": 1029,
+            "customerId": 8,
+            "status": "pending",
+            "placedAt": "2024-05-27T04:19:53Z",
+            "total": 201.45,
+            "lines": [
+                {
+                    "sku": "SKU-008",
+                    "qty": 2,
+                    "price": 21.3
+                },
+                {
+                    "sku": "SKU-003",
+                    "qty": 3,
+                    "price": 24.55
+                },
+                {
+                    "sku": "SKU-008",
+                    "qty": 4,
+                    "price": 21.3
+                }
+            ]
+        },
+        {
+            "id": 1030,
+            "customerId": 2,
+            "status": "paid",
+            "placedAt": "2024-05-30T05:18:30Z",
+            "total": 29.55,
+            "lines": [
+                {
+                    "sku": "SKU-001",
+                    "qty": 3,
+                    "price": 9.85
+                }
+            ]
+        },
+        {
+            "id": 1031,
+            "customerId": 4,
+            "status": "paid",
+            "placedAt": "2024-06-02T06:17:07Z",
+            "total": 156.25,
+            "lines": [
+                {
+                    "sku": "SKU-004",
+                    "qty": 4,
+                    "price": 31.9
+                },
+                {
+                    "sku": "SKU-009",
+                    "qty": 1,
+                    "price": 28.65
+                }
+            ]
+        },
+        {
+            "id": 1032,
+            "customerId": 9,
+            "status": "shipped",
+            "placedAt": "2024-06-05T07:15:44Z",
+            "total": 90.2,
+            "lines": [
+                {
+                    "sku": "SKU-007",
+                    "qty": 1,
+                    "price": 13.95
+                },
+                {
+                    "sku": "SKU-002",
+                    "qty": 2,
+                    "price": 17.2
+                },
+                {
+                    "sku": "SKU-007",
+                    "qty": 3,
+                    "price": 13.95
+                }
+            ]
+        },
+        {
+            "id": 1033,
+            "customerId": 1,
+            "status": "refunded",
+            "placedAt": "2024-06-08T08:14:21Z",
+            "total": 72,
+            "lines": [
+                {
+                    "sku": "SKU-010",
+                    "qty": 2,
+                    "price": 36
+                }
+            ]
+        },
+        {
+            "id": 1034,
+            "customerId": 2,
+            "status": "paid",
+            "placedAt": "2024-06-11T09:12:58Z",
+            "total": 158.85,
+            "lines": [
+                {
+                    "sku": "SKU-003",
+                    "qty": 3,
+                    "price": 24.55
+                },
+                {
+                    "sku": "SKU-008",
+                    "qty": 4,
+                    "price": 21.3
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,99 @@
+{
+    "01-page-through-orders": {
+        "json": "{\"pagesRead\":4,\"orderCount\":34,\"byStatus\":{\"paid\":{\"count\":17,\"revenue\":1599.05},\"shipped\":{\"count\":6,\"revenue\":922},\"refunded\":{\"count\":6,\"revenue\":417.6},\"pending\":{\"count\":5,\"revenue\":890.95}},\"averagePaidOrder\":94.06,\"firstId\":1001,\"lastId\":1034}",
+        "logs": [],
+        "toolCalls": 4,
+        "reports": []
+    },
+    "02-cursor-pagination": {
+        "json": "{\"requests\":5,\"top\":[{\"id\":1023,\"total\":255.25,\"lines\":3},{\"id\":1026,\"total\":242.2,\"lines\":3},{\"id\":1008,\"total\":229,\"lines\":3},{\"id\":1011,\"total\":220.05,\"lines\":3},{\"id\":1029,\"total\":201.45,\"lines\":3}],\"ids\":[1023,1026,1008,1011,1029,1013,1014,1034,1031],\"sum\":1836.2,\"hasMultiLine\":true}",
+        "logs": [
+            "Read 5 pages, kept 9 orders."
+        ],
+        "toolCalls": 5,
+        "reports": []
+    },
+    "03-join-orders-customers": {
+        "json": "{\"customersLooked\":9,\"missing\":[{\"id\":9,\"reason\":\"Customer 9 not found.\"}],\"ranking\":[{\"name\":\"Bo Chen\",\"country\":\"US\",\"total\":946.1},{\"name\":\"Dev Patel\",\"country\":\"US\",\"total\":435},{\"name\":\"Hal Berg\",\"country\":\"DE\",\"total\":401.95}]}",
+        "logs": [],
+        "toolCalls": 10,
+        "reports": []
+    },
+    "04-group-by-country": {
+        "json": "{\"table\":[{\"country\":\"US\",\"orders\":13,\"revenue\":\"1381.10\",\"statuses\":\"paid/pending/refunded/shipped\"},{\"country\":\"DE\",\"orders\":6,\"revenue\":\"740.85\",\"statuses\":\"paid/pending/shipped\"},{\"country\":\"NL\",\"orders\":6,\"revenue\":\"492.30\",\"statuses\":\"paid/pending/refunded\"},{\"country\":\"IT\",\"orders\":3,\"revenue\":\"342.25\",\"statuses\":\"paid/pending\"},{\"country\":\"FR\",\"orders\":3,\"revenue\":\"309.35\",\"statuses\":\"paid/refunded/shipped\"},{\"country\":\"unknown\",\"orders\":3,\"revenue\":\"146.15\",\"statuses\":\"paid/refunded/shipped\"}],\"counts\":{\"paid\":17,\"shipped\":6,\"refunded\":6,\"pending\":5},\"countries\":[\"NL\",\"US\",\"DE\",\"FR\",\"IT\"],\"largestCountry\":\"DE\"}",
+        "logs": [],
+        "toolCalls": 2,
+        "reports": []
+    },
+    "05-multi-key-sort": {
+        "json": "{\"pick\":[\"1. #1029 pending  2024-05-27  201.45\",\"2. #1023 pending  2024-05-09  255.25\",\"3. #1017 pending  2024-04-21  145.05\",\"4. #1011 pending  2024-04-03  220.05\",\"5. #1005 pending  2024-03-16   69.15\",\"6. #1034 paid     2024-06-11  158.85\"],\"firstOfMostLines\":[1002,1005,1008,1011],\"mostLinesCount\":11,\"popular\":[[\"SKU-007\",8],[\"SKU-002\",7],[\"SKU-003\",7]],\"unchanged\":true}",
+        "logs": [],
+        "toolCalls": 1,
+        "reports": []
+    },
+    "06-date-window": {
+        "json": "{\"window\":[\"2024-05-31T23:59:59.999Z\",\"2024-06-30T23:59:59.999Z\"],\"recentIds\":[1031,1032,1033,1034],\"perMonth\":{\"2024-03\":10,\"2024-04\":10,\"2024-05\":10,\"2024-06\":4},\"byWeekday\":{\"Mon\":5,\"Thu\":5,\"Sun\":5,\"Wed\":5,\"Sat\":5,\"Tue\":5,\"Fri\":4},\"newest\":{\"id\":1034,\"on\":\"Tue Jun 11 2024\"},\"daysSinceNewest\":19}",
+        "logs": [],
+        "toolCalls": 2,
+        "reports": []
+    },
+    "07-format-report": {
+        "json": "{\"text\":\"INVOICE #1008\\nFor: Chen, Bo <bo.chen@example.org>\\nDate: March 25, 2024\\n-----------------------------------------\\nFountain pen     1 x   €39.25 =    €39.25\\nSticky notes     2 x   €36.00 =    €72.00\\nFountain pen     3 x   €39.25 =   €117.75\\n-----------------------------------------\\nTotal                             €229.00\\nStatus: Shipped\",\"width\":41,\"lineCount\":10}",
+        "logs": [],
+        "toolCalls": 5,
+        "reports": []
+    },
+    "08-errors-per-item": {
+        "json": "{\"found\":[\"Ada Lane\",\"Eve Moreau\"],\"errors\":[{\"id\":9,\"kind\":\"Error\",\"message\":\"Customer 9 not found.\",\"isTypeError\":false},{\"id\":3,\"kind\":\"TypeError\",\"message\":\"Customer 3 has a bad email: cleo@@example.com\",\"isTypeError\":true},{\"id\":42,\"kind\":\"Error\",\"message\":\"Customer 42 not found.\",\"isTypeError\":false}],\"rateError\":\"Unknown currency XYZ.\",\"usdRate\":1.0825,\"summary\":\"2 ok, 3 failed\"}",
+        "logs": [
+            "checked 1",
+            "checked 9",
+            "checked 3",
+            "checked 42",
+            "checked 5"
+        ],
+        "toolCalls": 7,
+        "reports": []
+    },
+    "09-retry-with-attempts": {
+        "json": "{\"skus\":[\"SKU-001\",\"SKU-002\",\"SKU-003\",\"SKU-004\",\"SKU-006\",\"SKU-007\",\"SKU-008\",\"SKU-009\",\"SKU-010\"],\"first\":false,\"second\":{\"ok\":true,\"value\":{\"synced\":9,\"attempt\":3},\"attempt\":1},\"failing\":{\"ok\":false,\"error\":\"not yet (3)\",\"attempt\":3}}",
+        "logs": [
+            "attempt 1 failed: Service busy, try again.",
+            "attempt 2 failed: Service busy, try again.",
+            "attempt 1 failed: not yet (1)",
+            "attempt 2 failed: not yet (2)",
+            "attempt 3 failed: not yet (3)"
+        ],
+        "toolCalls": 4,
+        "reports": []
+    },
+    "10-promise-all-chunks": {
+        "json": "{\"productCount\":10,\"batches\":3,\"sales\":{\"pens\":{\"units\":38,\"revenue\":1000.2},\"paper\":{\"units\":41,\"revenue\":1001.05},\"desk\":{\"units\":29,\"revenue\":542.35},\"ink\":{\"units\":46,\"revenue\":868.4}},\"best\":\"paper\"}",
+        "logs": [],
+        "toolCalls": 11,
+        "reports": []
+    },
+    "11-clean-contacts": {
+        "json": "{\"cleaned\":[{\"id\":1,\"initials\":\"AL\",\"email\":\"ada@example.com\",\"user\":\"ada\",\"domain\":\"example.com\",\"phone\":\"+31 6 100 1000\"},{\"id\":2,\"initials\":\"BC\",\"email\":\"bo.chen@example.org\",\"user\":\"bo.chen\",\"domain\":\"example.org\",\"phone\":\"+31 6 107 1037\"},{\"id\":3,\"initials\":\"CD\",\"email\":null,\"user\":\"cleo\",\"domain\":\"example.com\",\"phone\":\"+31 6 114 1074\"}],\"invalid\":[3],\"duplicates\":[8],\"domains\":{\"com\":5,\"org\":1,\"fr\":1,\"it\":1},\"slugs\":[\"eve-moreau\",\"dev-patel\"]}",
+        "logs": [],
+        "toolCalls": 1,
+        "reports": []
+    },
+    "12-stats-and-report": {
+        "json": "{\"stats\":[{\"status\":\"paid\",\"n\":17,\"min\":13.95,\"max\":189.75,\"mean\":94.06,\"median\":92.45,\"p90\":157.29,\"stdDev\":49.77},{\"status\":\"pending\",\"n\":5,\"min\":69.15,\"max\":255.25,\"mean\":178.19,\"median\":201.45,\"p90\":241.17,\"stdDev\":65.15},{\"status\":\"refunded\",\"n\":6,\"min\":26.4,\"max\":144,\"mean\":69.6,\"median\":66.3,\"p90\":108,\"stdDev\":36.9},{\"status\":\"shipped\",\"n\":6,\"min\":52.6,\"max\":242.2,\"mean\":153.67,\"median\":154,\"p90\":235.6,\"stdDev\":70.1}],\"receipt\":{\"id\":\"rep-1\",\"accepted\":true,\"lines\":4}}",
+        "logs": [],
+        "toolCalls": 3,
+        "reports": [
+            {
+                "title": "Order statistics",
+                "lines": [
+                    "paid: 17 orders, mean 94.06 EUR, median 92.45",
+                    "pending: 5 orders, mean 178.19 EUR, median 201.45",
+                    "refunded: 6 orders, mean 69.6 EUR, median 66.3",
+                    "shipped: 6 orders, mean 153.67 EUR, median 154"
+                ],
+                "generatedFor": 4
+            }
+        ]
+    }
+}

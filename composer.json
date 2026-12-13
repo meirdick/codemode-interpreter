@@ -1,0 +1,71 @@
+{
+    "name": "codemode/interpreter",
+    "description": "Interpreter runner of code mode, contract version 1: a JavaScript interpreter in pure PHP.",
+    "keywords": [
+        "laravel",
+        "mcp",
+        "ai",
+        "code-mode",
+        "javascript",
+        "interpreter",
+        "sandbox"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://codemode-laravel.meirdick.com",
+    "support": {
+        "issues": "https://github.com/meirdick/codemode/issues",
+        "source": "https://github.com/meirdick/codemode",
+        "docs": "https://codemode-laravel.meirdick.com/docs/"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../codemode",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "codemode/codemode": "0.1.1"
+                }
+            }
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-ctype": "*",
+        "ext-mbstring": "*",
+        "codemode/codemode": "^0.1.1",
+        "mck89/peast": "^1.18"
+    },
+    "suggest": {
+        "ext-intl": "localeCompare() of text outside printable ASCII, normalize() of text outside ASCII and compact number notation. Without it these give an unsupported error."
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0 || ^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CodeMode\\Interpreter\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CodeMode\\Interpreter\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "codemode-runners": {
+                "interpreter": "CodeMode\\Interpreter\\InterpreterRunnerFactory"
+            }
+        }
+    }
+}
