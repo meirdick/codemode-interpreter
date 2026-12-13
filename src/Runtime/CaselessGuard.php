@@ -20,7 +20,7 @@ namespace CodeMode\Interpreter\Runtime;
  * character of a pair (as a literal, an escape, inside a class range or
  * through \w) and not the other cannot run on a subject with the other one.
  * A pattern with a backreference cannot run on a subject with both. See
- * NOTES.md for the method.
+ * README.md, "Strings", for the method.
  */
 final class CaselessGuard
 {
