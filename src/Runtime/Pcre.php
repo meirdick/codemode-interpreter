@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace CodeMode\Interpreter\Runtime;
 
+use ErrorException;
+
 /**
  * The only place that calls preg_* with program patterns. Patterns come
  * from RegExpTranslator. The PCRE limits are set by HostGuard for the run.
@@ -61,6 +63,9 @@ final class Pcre
 
     /** @var array<string, array<string, string>> patterns with limits and windows, by base pattern */
     private static array $variants = [];
+
+    /** @var (\Closure(int, string, string=, int=): bool)|null the warning handler of one preg_match call */
+    private static ?\Closure $jitQuiet = null;
 
     public static function compiles(string $pcre): bool
     {
@@ -183,7 +188,7 @@ final class Pcre
      */
     private static function exec(string $pcre, string $subject, int $offset): array
     {
-        $found = preg_match($pcre, $subject, $match, PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL, $offset);
+        $found = self::match($pcre, $subject, $offset, $match);
         if (preg_last_error() === PREG_JIT_STACKLIMIT_ERROR) {
             // The JIT stack is small. The interpreter of PCRE keeps its
             // frames on the heap and matches the same pattern with a
@@ -195,6 +200,35 @@ final class Pcre
         }
 
         return [$found, $match, preg_last_error()];
+    }
+
+    /**
+     * preg_match that does not stop on a JIT warning. PCRE cannot compile
+     * each pattern with its JIT: a pattern with some thousand groups gives
+     * "Allocation of JIT memory failed" (PCRE 10.44) or "JIT compilation
+     * failed" (PCRE 10.47). PHP then gives a warning and matches without
+     * JIT, with the same result. The handler of a run (HostGuard) throws on
+     * each warning, so without this the run ended with unsupported.
+     *
+     * @param  array<int|string, array{0: string|null, 1: int}>|null  $match
+     */
+    private static function match(string $pcre, string $subject, int $offset, ?array &$match): int|false
+    {
+        set_error_handler(self::$jitQuiet ??= static function (int $level, string $message, string $file = '', int $line = 0): bool {
+            if (str_contains($message, 'JIT')) {
+                return true;
+            }
+            if (($level & (E_DEPRECATED | E_USER_DEPRECATED)) !== 0) {
+                return true;
+            }
+
+            throw new ErrorException($message, 0, $level, $file, $line);
+        });
+        try {
+            return preg_match($pcre, $subject, $match, PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL, $offset);
+        } finally {
+            restore_error_handler();
+        }
     }
 
     /** @param  \Closure(): (int|false)  $match */
