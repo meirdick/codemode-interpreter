@@ -32,7 +32,7 @@ it('passes the conformance case inside a destructor, or faults before the progra
             $this->inner = new InterpreterRunner;
         }
 
-        public function run(string $source, ToolBridge $bridge, ?Limits $limits = null, ?RunInputs $inputs = null): RunResult
+        public function run(string $source, ToolBridge $bridge, ?Limits $limits = null, ?RunInputs $inputs = null, mixed $input = null): RunResult
         {
             try {
                 return $this->inner->run($source, $bridge, $limits, $inputs);

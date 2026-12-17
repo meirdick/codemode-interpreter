@@ -132,7 +132,7 @@ it('lists the absent globals as own names of globalThis without a fault', functi
         JS;
 
     expect(jsJson($source))->toBe('["undefined",true,true,true,[],false,{}]')
-        ->and(jsValue('return Object.getOwnPropertyNames(globalThis);'))->toBe([...array_values(array_diff(CodeMode\Profile::GLOBALS, ['structuredClone', 'tools'])), ...CodeMode\Profile::ABSENT_GLOBALS, 'tools', 'structuredClone']);
+        ->and(jsValue('return Object.getOwnPropertyNames(globalThis);'))->toBe([...array_values(array_diff(CodeMode\Profile::GLOBALS, ['structuredClone', 'tools', 'input'])), ...CodeMode\Profile::ABSENT_GLOBALS, 'tools', 'input', 'structuredClone']);
 });
 
 it('keeps an undeclared name a catchable ReferenceError, as in node', function () {

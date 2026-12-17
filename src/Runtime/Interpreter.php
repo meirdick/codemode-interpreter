@@ -1755,6 +1755,33 @@ final class Interpreter
     }
 
     /** @param  list<mixed>  $args */
+    /**
+     * Rule 9.5: the record of this run. Objects and arrays are frozen.
+     * Call this after the realm exists and before the program starts.
+     */
+    public function bindInput(string $json): void
+    {
+        $value = $json === 'null' ? null : JsonCodec::decodeText($this, $json, false);
+        $this->freezeInput($value);
+        $this->realm->global->set('input', $value);
+    }
+
+    private function freezeInput(mixed $value): void
+    {
+        if (! $value instanceof JsObject) {
+            return;
+        }
+        if ($value instanceof JsArray) {
+            foreach ($value->items as $item) {
+                $this->freezeInput($item);
+            }
+        }
+        foreach ($value->props as $item) {
+            $this->freezeInput($item);
+        }
+        $value->integrity = JsObject::FROZEN;
+    }
+
     public function callTool(string $name, array $args): JsPromise
     {
         return $this->gateway->call($this, $name, $args);

@@ -122,6 +122,8 @@ final class Realm
         }
         $this->tools->integrity = JsObject::FROZEN;
         $this->global->setHidden('tools', $this->tools);
+        // Rule 9.5: input is a real value before the global shape is cached, or a later realm would keep an absent marker.
+        $this->global->setHidden('input', null);
         $this->installGlobals();
         // As in the node reference: the global object inherits from a plain object whose own
         // constructor is Object, and that object inherits from Object.prototype.

@@ -19,9 +19,9 @@ NoCoreDump::apply();
  *
  * @param  array<string, Closure(array<string, mixed>): mixed>  $tools
  */
-function runJs(string $source, array $tools = [], ?Limits $limits = null, ?CodeRunner $runner = null, ?RunInputs $inputs = null): RunResult
+function runJs(string $source, array $tools = [], ?Limits $limits = null, ?CodeRunner $runner = null, ?RunInputs $inputs = null, mixed $input = null): RunResult
 {
-    return ($runner ?? new InterpreterRunner)->run($source, new FakeBridge($tools), $limits, $inputs);
+    return ($runner ?? new InterpreterRunner)->run($source, new FakeBridge($tools), $limits, $inputs, $input);
 }
 
 /**
@@ -62,9 +62,9 @@ function runnerAt(string $iso, int $seed = 1, int $maxSteps = CodeMode\Interpret
     {
         public function __construct(private readonly int $nowMs, private readonly int $seed, private readonly int $maxSteps) {}
 
-        public function run(string $source, ToolBridge $bridge, ?Limits $limits = null, ?RunInputs $inputs = null): RunResult
+        public function run(string $source, ToolBridge $bridge, ?Limits $limits = null, ?RunInputs $inputs = null, mixed $input = null): RunResult
         {
-            return (new InterpreterRunner($this->maxSteps))->run($source, $bridge, $limits, $inputs ?? new RunInputs($this->nowMs, $this->seed));
+            return (new InterpreterRunner($this->maxSteps))->run($source, $bridge, $limits, $inputs ?? new RunInputs($this->nowMs, $this->seed), $input);
         }
     };
 }

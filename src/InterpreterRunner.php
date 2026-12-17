@@ -6,6 +6,7 @@ namespace CodeMode\Interpreter;
 
 use CodeMode\Contracts\CodeRunner;
 use CodeMode\Contracts\ToolBridge;
+use CodeMode\ProgramInput;
 use CodeMode\ErrorType;
 use CodeMode\Interpreter\Host\FixedClock;
 use CodeMode\Interpreter\Host\SeededRandom;
@@ -60,13 +61,17 @@ final class InterpreterRunner implements CodeRunner
         }
     }
 
-    public function run(string $source, ToolBridge $bridge, ?Limits $limits = null, ?RunInputs $inputs = null): RunResult
+    public function run(string $source, ToolBridge $bridge, ?Limits $limits = null, ?RunInputs $inputs = null, mixed $input = null): RunResult
     {
         $limits ??= new Limits;
         $inputs = ($inputs ?? new RunInputs)->resolve();
+        $inputJson = ProgramInput::encode($input);
+        if (ProgramInput::tooDeep($inputJson)) {
+            return ProgramInput::limit($inputs);
+        }
         $guard = HostGuard::enter();
         try {
-            return $this->execute($source, $bridge, $limits, $inputs, $guard);
+            return $this->execute($source, $bridge, $limits, $inputs, $guard, $inputJson);
         } catch (HostFault $fault) {
             // Rule 4.8: RunAborted or another Throwable from the bridge.
             throw $fault->original;
@@ -78,7 +83,7 @@ final class InterpreterRunner implements CodeRunner
     }
 
     /** Run the program. All values of the run are released when this returns. */
-    private function execute(string $source, ToolBridge $bridge, Limits $limits, RunInputs $inputs, HostGuard $guard): RunResult
+    private function execute(string $source, ToolBridge $bridge, Limits $limits, RunInputs $inputs, HostGuard $guard, string $inputJson): RunResult
     {
         $meter = new Meter($limits, $this->maxSteps);
         Utf16::$reserve = $meter->reserve(...);
@@ -94,6 +99,7 @@ final class InterpreterRunner implements CodeRunner
             $realm = new Realm($regExps, new FixedClock((float) $inputs->nowMs), new SeededRandom((int) $inputs->seed), $toolNames);
             $gateway = new ToolGateway($bridge, $meter, $guard);
             $in = new Interpreter($realm, $meter, $gateway, $program->text);
+            $in->bindInput($inputJson);
             $in->columnShift = $program->text === $source ? 0 : strlen(SourceParser::PREFIX);
         } catch (ProgramFault $fault) {
             // Before the program starts: no logs, no tool calls (rule 7.3).
